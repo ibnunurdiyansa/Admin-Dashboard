@@ -23,7 +23,7 @@ Dashboard ini menampilkan tata letak dasar dengan sidebar yang dapat dilipat, na
 
 Lihatlah tampilan dashboard ini:
 
-![Tampilan Dashboard Admin](<(image.png)>)
+![Tampilan Dashboard Admin](image.png)
 
 ## 🚀 Instalasi dan Menjalankan Proyek
 
