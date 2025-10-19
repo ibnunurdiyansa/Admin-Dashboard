@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Regitser Page TOEFL Testing Platform - Online Test Management System</title>
+
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous" />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+    </head>
+
+    <body>
+        <div class="row py-5" style="height: auto">
+            <div class="d-flex align-items-center justify-content-center">
+                <div class="login-form-container" style="width: 500px">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">Buat Akun Baru</h2>
+                        <p class="text-muted">Isi data diri Anda di bawah ini.</p>
+                    </div>
+
+                    <form>
+                        <div class="form-floating mb-3">
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="namaLengkap"
+                                name="namaLengkap"
+                                placeholder="Nama Lengkap"
+                                required />
+                            <label for="namaLengkap">
+                                <i class="bi bi-person-fill me-2"></i>
+                                Nama Lengkap
+                            </label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="username"
+                                name="username"
+                                placeholder="Masukan Username"
+                                required />
+                            <label for="username">
+                                <i class="bi bi-envelope-fill me-2"></i>
+                                Username
+                            </label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="password"
+                                name="password"
+                                placeholder="Password"
+                                required />
+                            <label for="password">
+                                <i class="bi bi-lock-fill me-2"></i>
+                                Password
+                            </label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="confirm_password"
+                                name="confirm_password"
+                                placeholder="Konfirmasi Password"
+                                required />
+                            <label for="confirm_password">
+                                <i class="bi bi-lock-fill me-2"></i>
+                                Konfirmasi Password
+                            </label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input
+                                type="tel"
+                                class="form-control"
+                                id="nomorHp"
+                                name="nomorHp"
+                                placeholder="Nomor Telepon" />
+                            <label for="nomorHp">
+                                <i class="bi bi-telephone-plus-fill me-2"></i>
+                                Nomor Telepon
+                            </label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <select class="form-select" id="jenisKelamin" name="jenisKelamin">
+                                <option disabled selected>Pilih jenis kelamin...</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                            <label for="jenisKelamin">
+                                <i class="bi bi-gender-ambiguous me-2"></i>
+                                Jenis Kelamin
+                            </label>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md">
+                                <div class="form-floating">
+                                    <input
+                                        type="number"
+                                        class="form-control"
+                                        id="umur"
+                                        name="umur"
+                                        placeholder="Usia" />
+                                    <label for="umur">
+                                        <i class="bi bi-calendar-check-fill me-2"></i>
+                                        Usia
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md">
+                                <div class="form-floating">
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="pekerjaan"
+                                        name="pekerjaan"
+                                        placeholder="Pekerjaan" />
+                                    <label for="pekerjaan">
+                                        <i class="bi bi-briefcase-fill me-2"></i>
+                                        Pekerjaan
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-md fw-bold">DAFTAR</button>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <p class="text-muted small">
+                                Sudah punya akun?
+                                <a href="login.html" class="fw-bold text-decoration-none">Login di sini</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"></script>
+    </body>
+</html>
