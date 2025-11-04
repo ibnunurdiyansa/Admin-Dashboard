@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dashboard Admin TOEFL Testing Platform</title>
+
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css  " rel="stylesheet" />
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css  "
+            rel="stylesheet" />
+
+        <!-- DataTables -->
+        <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.bootstrap5.css  " />
+
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <!-- Navbar -->
+        <nav class="navbar d-flex align-items-center px-md-4 justify-content-between">
+            <div class="d-flex align-items-center">
+                <button
+                    id="hamburgerBtn"
+                    class="toggle-sidebar-btn me-2 text-primary"
+                    aria-label="Toggle sidebar"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                    type="button">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <i class="bi bi-puzzle text-primary fs-3 me-2"></i>
+                <span class="fw-bold text-muted">BEE Excellent</span>
+            </div>
+
+            <!-- Informasi Pengguna -->
+            <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="avatar" id="userAvatar">IN</div>
+                    <div class="user-info d-none d-md-block">
+                        <p class="name mb-0" id="userName">Ibnu Nurdiyansa</p>
+                        <p class="role text-capitalize mb-0" id="userRole">admin</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()">
+                    <i class="bi bi-box-arrow-right me-1"></i>
+                    Keluar
+                </button>
+            </div>
+        </nav>
+
+        <!-- Layout Utama -->
+        <div class="main-container">
+            <!-- Sidebar -->
+            <div class="sidebar p-3 pt-4" id="sidebar" role="navigation" aria-label="Sidebar navigation">
+                <a href="index.html" class="btn btn-link text-start w-100 active">
+                    <i class="bi bi-ui-checks-grid"></i>
+                    Dashboard
+                </a>
+                <a href="users.html" class="btn btn-link text-start w-100">
+                    <i class="bi bi-people"></i>
+                    Kelola Pengguna
+                </a>
+                <a href="#" class="btn btn-link text-start w-100">
+                    <i class="bi bi-clipboard-check"></i>
+                    Sesi Tes
+                </a>
+                <a href="#" class="btn btn-link text-start w-100">
+                    <i class="bi bi-question-circle"></i>
+                    Soal Tes
+                </a>
+                <a href="#" class="btn btn-link text-start w-100">
+                    <i class="bi bi-bar-chart"></i>
+                    Hasil Tes
+                </a>
+
+                <!-- Dropdown Laporan -->
+                <button
+                    class="btn btn-link text-start w-100 d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#laporanSubmenu"
+                    aria-expanded="false"
+                    aria-controls="laporanSubmenu">
+                    <span>
+                        <i class="bi bi-folder2-open"></i>
+                        Laporan
+                    </span>
+                    <i class="bi bi-chevron-down small"></i>
+                </button>
+                <div class="collapse ps-4" id="laporanSubmenu">
+                    <a href="laporan_tes.html" class="btn btn-link text-start w-100">Laporan Tes</a>
+                    <a href="laporan-peserta.html" class="btn btn-link text-start w-100">Laporan Peserta</a>
+                    <a href="laporan-keuangan.html" class="btn btn-link text-start w-100">Laporan Keuangan</a>
+                </div>
+
+                <a href="login.html" class="btn btn-link text-start w-100">
+                    <i class="bi bi-box-arrow-in-up-right"></i>
+                    Login Page
+                </a>
+                <a href="register.html" class="btn btn-link text-start w-100">
+                    <i class="bi bi-person-vcard"></i>
+                    Registrasi Page
+                </a>
+
+                <!-- Dropdown Page Content -->
+                <button
+                    class="btn btn-link text-start w-100 d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#pageContentSubmenu"
+                    aria-expanded="false"
+                    aria-controls="pageContentSubmenu">
+                    <span>
+                        <i class="bi bi-body-text"></i>
+                        Content Page
+                    </span>
+                    <i class="bi bi-chevron-down small"></i>
+                </button>
+                <div class="collapse ps-4" id="pageContentSubmenu">
+                    <a href="#" class="btn btn-link text-start w-100">Program Kursus</a>
+                    <a href="#" class="btn btn-link text-start w-100">Instruktur</a>
+                    <a href="#" class="btn btn-link text-start w-100">Galery</a>
+                </div>
+            </div>
+
+            <!-- Overlay Sidebar -->
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+            <!-- Konten Utama -->
+            <div class="main-content">
+                <div class="content-area">
+                    <section id="dashboard-section">
+                        <h2 class="fw-bold mb-3">Dashboard Admin</h2>
+                        <p class="text-muted mb-4">Ringkasan sistem dan manajemen</p>
+
+                        <!-- Cards -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <div class="card card-stats h-100 card-hover">
+                                    <div class="card-body">
+                                        <h6>Total Peserta</h6>
+                                        <h3>1,247</h3>
+                                        <p class="text-success small">
+                                            <i class="bi bi-graph-up"></i>
+                                            +12% dari bulan lalu
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <div class="card card-stats h-100 card-hover">
+                                    <div class="card-body">
+                                        <h6>Tes Selesai</h6>
+                                        <h3>3,456</h3>
+                                        <p class="text-success small">
+                                            <i class="bi bi-graph-up"></i>
+                                            +8% dari bulan lalu
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <div class="card card-stats h-100 card-hover">
+                                    <div class="card-body">
+                                        <h6>Sesi Aktif</h6>
+                                        <h3>23</h3>
+                                        <p class="text-muted small">Tes sedang berlangsung</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <div class="card card-stats h-100 card-hover">
+                                    <div class="card-body">
+                                        <h6>Jadwal Mendatang</h6>
+                                        <h3>8</h3>
+                                        <p class="text-muted small">Tes yang akan datang</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aktivitas Tes Terbaru -->
+                        <div class="card py-3 mb-4">
+                            <div class="px-3 mt-3">
+                                <h5 class="mb-1">Aktivitas Tes Terbaru</h5>
+                                <small class="text-muted">Tindakan dan hasil terbaru peserta</small>
+                            </div>
+                            <div class="card-body p-1">
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-hover mt-1 mb-3" id="dataTable">
+                                        <thead>
+                                            <tr>
+                                                <th class="text-muted">Nama Peserta</th>
+                                                <th class="text-muted">Kegiatan</th>
+                                                <th class="text-center text-muted">Skor</th>
+                                                <th class="text-muted">Tanggal</th>
+                                                <th class="text-muted">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-muted">Sarah Johnson</td>
+                                                <td class="text-muted">Menyelesaikan Tes</td>
+                                                <td class="text-center text-muted">
+                                                    <span class="badge bg-primary">83</span>
+                                                </td>
+                                                <td class="text-muted">2024-01-15</td>
+                                                <td><span class="badge bg-success">Lulus</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Michael Chen</td>
+                                                <td class="text-muted">Memulai Tes</td>
+                                                <td class="text-center text-muted">-</td>
+                                                <td class="text-muted">2024-01-15</td>
+                                                <td>
+                                                    <span class="badge bg-secondary">Sedang Berlangsung</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">Emma Wilson</td>
+                                                <td class="text-muted">Menyelesaikan Tes</td>
+                                                <td class="text-center text-muted">
+                                                    <span class="badge bg-primary">76</span>
+                                                </td>
+                                                <td class="text-muted">2024-01-14</td>
+                                                <td><span class="badge bg-success">Lulus</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js  "></script>
+
+        <!-- jQuery -->
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js  "
+            integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"></script>
+
+        <!-- Datatables -->
+        <script src="https://cdn.datatables.net/2.3.4/js/dataTables.js  "></script>
+        <script src="https://cdn.datatables.net/2.3.4/js/dataTables.bootstrap5.js  "></script>
+
+        <script src="script.js"></script>
+    </body>
+</html>
