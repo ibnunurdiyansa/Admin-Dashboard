@@ -136,11 +136,11 @@ Chart bersifat **dummy data** untuk kebutuhan tampilan UI.
 
 ### Tampilan halaman login
 
-![login](login.png)
+![login](gambar/login.png)
 
 ### Tampilan halaman dashboard
 
-![dashboard](dashboard.png)
+![dashboard](gambar/dashboard.png)
 
 ## 👤 Author
 
