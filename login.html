@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Login | Sistem Rekomendasi Menu Favorit</title>
+
+        <!-- Tailwind -->
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <!-- DaisyUI -->
+        <link href="https://cdn.jsdelivr.net/npm/daisyui@5/daisyui.css" rel="stylesheet" />
+
+        <!-- Alpine.js -->
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+        <style>
+            [x-cloak] {
+                display: none !important;
+            }
+        </style>
+    </head>
+
+    <body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200">
+        <div x-data="loginForm()" class="card w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-100">
+            <div class="card-body px-8 py-10">
+                <div class="text-center space-y-2 mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Login Sistem Rekomendasi</h2>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Menu Favorit Pelanggan berbasis
+                        <br />
+                        <span class="font-medium text-gray-600">K-Means Clustering</span>
+                    </p>
+                </div>
+                <form @submit.prevent="submitForm" class="space-y-5" novalidate>
+                    <div class="form-control">
+                        <label class="label pb-3">
+                            <span class="label-text font-medium text-gray-700">Email</span>
+                        </label>
+                        <input
+                            type="email"
+                            class="input input-bordered w-full bg-white text-gray-800 focus:outline-none focus:ring-gray-800"
+                            x-model.trim="email"
+                            placeholder="contoh@email.com"
+                            required />
+                        <span
+                            x-cloak
+                            x-show="errors.email"
+                            class="text-error text-xs mt-2"
+                            x-text="errors.email"></span>
+                    </div>
+                    <div class="form-control">
+                        <label class="label pb-3">
+                            <span class="label-text font-medium text-gray-700">Password</span>
+                        </label>
+                        <input
+                            type="password"
+                            class="input input-bordered w-full bg-white text-gray-800 focus:outline-none focus:ring-gray-800"
+                            x-model="password"
+                            placeholder="••••••••"
+                            required />
+                        <span
+                            x-cloak
+                            x-show="errors.password"
+                            class="text-error text-xs mt-1"
+                            x-text="errors.password"></span>
+                    </div>
+                    <div class="pt-2">
+                        <button type="submit" class="btn btn-primary w-full tracking-wide">Login</button>
+                    </div>
+                </form>
+                <div class="text-center text-xs text-gray-500 mt-2">
+                    Sistem dibuat oleh
+                    <a href="#" class="link link-primary font-semibold">Ibnu Dev</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alpine Logic -->
+        <script>
+            function loginForm() {
+                return {
+                    email: "",
+                    password: "",
+                    errors: {},
+
+                    submitForm() {
+                        this.errors = {};
+
+                        if (!this.email) {
+                            this.errors.email = "Email wajib diisi";
+                        } else if (!this.email.includes("@")) {
+                            this.errors.email = "Format email tidak valid";
+                        }
+
+                        if (!this.password) {
+                            this.errors.password = "Password wajib diisi";
+                        } else if (this.password.length < 6) {
+                            this.errors.password = "Password minimal 6 karakter";
+                        }
+
+                        if (Object.keys(this.errors).length === 0) {
+                            alert("Login berhasil (simulasi)");
+                        }
+                    },
+                };
+            }
+        </script>
+    </body>
+</html>
